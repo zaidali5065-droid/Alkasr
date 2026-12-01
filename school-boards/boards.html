@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحات المواد - المرحلة المتوسطة</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Tajawal', sans-serif; background: #d9dde3; color: #1f2937; }
+
+.poster {
+  --c: #065f46; --c2: #10b981; --t: #ecfdf5; --ink: #064e3b;
+  width: 297mm; height: 420mm; margin: 0 auto 12mm; background: var(--t);
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  page-break-after: always; break-after: page;
+}
+@media print { body { background: none; } .poster { margin: 0; } }
+
+/* ---------- الترويسة ---------- */
+.hero {
+  position: relative; color: #fff; padding: 10mm 14mm 9mm; flex: 0 0 auto;
+  background: linear-gradient(135deg, var(--c) 0%, var(--c) 45%, var(--c2) 140%);
+  display: flex; align-items: center; gap: 8mm; overflow: hidden;
+}
+.hero::before { /* زخرفة هندسية خفيفة */
+  content: ""; position: absolute; inset: 0; opacity: .13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Cpath d='M40 18 L62 40 L40 62 L18 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 26mm;
+}
+.hero .icon {
+  position: relative; flex: 0 0 38mm; height: 38mm; border-radius: 50%;
+  background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.45);
+  display: grid; place-items: center;
+}
+.hero .icon svg { width: 24mm; height: 24mm; }
+.hero .icon .glyph { font-size: 20mm; font-weight: 900; line-height: 1; margin-top: 4mm; }
+.hero .txt { position: relative; flex: 1; }
+.hero .kicker {
+  display: inline-block; font-size: 16pt; font-weight: 700; letter-spacing: .5px;
+  background: rgba(255,255,255,.2); padding: 1mm 5mm; border-radius: 30px; margin-bottom: 2mm;
+}
+.hero h1 { font-size: 48pt; font-weight: 900; line-height: 1.15; }
+.hero .sub { font-size: 19pt; font-weight: 500; opacity: .95; margin-top: 2mm; }
+
+/* ---------- المحتوى ---------- */
+.body { flex: 1 0 auto; padding: 7mm 11mm 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5.5mm; align-content: space-between; }
+.span2 { grid-column: 1 / -1; }
+.card {
+  background: #fff; border-radius: 6mm; padding: 5mm 6mm 5.5mm;
+  box-shadow: 0 1.5mm 4mm rgba(0,0,0,.06); border-top: 2.2mm solid var(--c);
+}
+.card h2 {
+  display: flex; align-items: center; gap: 3mm; font-size: 21pt; font-weight: 800;
+  color: var(--ink); margin-bottom: 3mm; line-height: 1.2;
+}
+.card h2 .n {
+  flex: 0 0 auto; width: 10mm; height: 10mm; border-radius: 50%; background: var(--c); color: #fff;
+  display: grid; place-items: center; font-size: 15pt; font-weight: 800;
+}
+.card p, .card li { font-size: 14.5pt; line-height: 1.65; }
+.card ul { list-style: none; }
+.card ul li { position: relative; padding-right: 6mm; }
+.card ul li::before {
+  content: ""; position: absolute; right: 0; top: .62em; width: 2.6mm; height: 2.6mm;
+  border-radius: 50%; background: var(--c2);
+}
+b, strong { color: var(--ink); font-weight: 800; }
+.muted { color: #6b7280; }
+.ex { color: #6b7280; font-size: 13pt; }
+.ex q { quotes: none; font-family: 'Amiri', serif; color: var(--ink); font-size: 15pt; font-weight: 700; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 2.5mm; }
+.chip {
+  background: var(--t); color: var(--ink); border: 1px solid color-mix(in srgb, var(--c) 30%, white);
+  padding: 1.6mm 4.5mm; border-radius: 30px; font-size: 14pt; font-weight: 700;
+}
+.chip.solid { background: var(--c); color: #fff; border-color: var(--c); }
+
+.tiles { display: grid; gap: 4mm; }
+.t2 { grid-template-columns: repeat(2, 1fr); }
+.t3 { grid-template-columns: repeat(3, 1fr); }
+.t4 { grid-template-columns: repeat(4, 1fr); }
+.tile { background: var(--t); border-radius: 4mm; padding: 4mm 4.5mm; }
+.tile h3 { font-size: 16pt; font-weight: 800; color: var(--c); margin-bottom: 1.5mm; line-height: 1.25; }
+.tile p { font-size: 13.5pt; line-height: 1.55; }
+.tile .big { font-size: 20pt; font-weight: 900; color: var(--ink); letter-spacing: 1px; }
+
+.formula {
+  display: flex; align-items: center; justify-content: space-between; gap: 3mm;
+  border-bottom: 1px dashed #d1d5db; padding: 1.5mm 0; font-size: 14pt; line-height: 1.45;
+}
+.formula:last-child { border-bottom: 0; }
+.formula .f {
+  font-weight: 800; color: var(--ink); background: var(--t); padding: 1mm 4mm; border-radius: 3mm;
+  font-size: 15pt; white-space: nowrap;
+}
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; }
+.frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 1.5mm; }
+
+.steps { display: flex; gap: 3mm; }
+.step { flex: 1; text-align: center; background: var(--t); border-radius: 4mm; padding: 3.5mm 2mm; position: relative; }
+.step .k {
+  width: 9mm; height: 9mm; margin: 0 auto 2mm; border-radius: 50%; background: var(--c); color: #fff;
+  display: grid; place-items: center; font-weight: 800; font-size: 13pt;
+}
+.step p { font-size: 13pt; line-height: 1.4; font-weight: 700; }
+
+.quote {
+  font-family: 'Amiri', serif; text-align: center; font-size: 25pt; font-weight: 700; color: var(--ink);
+  line-height: 1.7;
+}
+.quote small { display: block; font-family: 'Tajawal'; font-size: 13pt; color: #6b7280; font-weight: 500; }
+
+table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14pt; overflow: hidden; border-radius: 4mm; }
+table.t th { background: var(--c); color: #fff; font-weight: 800; padding: 2.4mm 3mm; }
+table.t td { padding: 2.2mm 3mm; border-bottom: 1px solid #eef0f3; text-align: center; }
+table.t tr:nth-child(even) td { background: var(--t); }
+table.t td:first-child { font-weight: 800; color: var(--ink); }
+
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.en { font-family: 'Inter', 'Tajawal', sans-serif; }
+
+/* ---------- التذييل ---------- */
+.foot {
+  flex: 0 0 auto; margin: 6mm 11mm 8mm; padding: 3.5mm 7mm; border-radius: 5mm; background: var(--c); color: #fff;
+  display: flex; align-items: center; justify-content: space-between; font-size: 14pt; font-weight: 700;
+}
+.foot .motto { font-family: 'Amiri', serif; font-size: 17pt; }
+</style>
+</head>
+<body>
+
+<!-- ======================= ١. القرآن الكريم ======================= -->
+<section class="poster" style="--c:#065f46;--c2:#34d399;--t:#ecfdf5;--ink:#064e3b">
+  <header class="hero">
+    <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 18c-6-5-15-6-24-4v34c9-2 18-1 24 4 6-5 15-6 24-4V14c-9-2-18-1-24 4z"/><path d="M32 18v34"/><path d="M14 56l18-6 18 6"/></svg></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>القرآن الكريم وتجويده</h1>
+      <div class="sub" style="font-family:Amiri;font-size:24pt;font-weight:700">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾ <span style="font-family:Tajawal;font-size:13pt;opacity:.85">المزمل: ٤</span></div>
+    </div>
+  </header>
+  <main class="body">
+    <div class="card span2">
+      <h2><span class="n">١</span>أحكام النون الساكنة والتنوين</h2>
+      <div class="tiles t4">
+        <div class="tile"><h3>الإظهار الحلقي</h3><p>مع حروف الحلق الستة</p><p class="big">ء هـ ع ح غ خ</p><p class="ex">مثل: <q>مَنْ آمَنَ</q></p></div>
+        <div class="tile"><h3>الإدغام</h3><p>حروفه «يرملون»</p><p><b>بغنة:</b> ي ن م و<br><b>بلا غنة:</b> ل ر</p><p class="ex">مثل: <q>مَن يَقُولُ</q></p></div>
+        <div class="tile"><h3>الإقلاب</h3><p>حرف واحد هو</p><p class="big">ب</p><p>تُقلب النون ميماً مع الغنة</p><p class="ex">مثل: <q>مِن بَعْدِ</q></p></div>
+        <div class="tile"><h3>الإخفاء الحقيقي</h3><p>بقية الحروف (١٥ حرفاً) في أوائل:</p><p style="font-size:12.5pt;font-weight:700">صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا</p><p class="ex">مثل: <q>مِنكُمْ</q></p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٢</span>أحكام الميم الساكنة</h2>
+      <ul>
+        <li><b>الإخفاء الشفوي:</b> إذا جاء بعدها <b>الباء</b><br><span class="ex">مثل: <q>تَرْمِيهِم بِحِجَارَةٍ</q></span></li>
+        <li><b>الإدغام الشفوي:</b> إذا جاء بعدها <b>ميم</b><br><span class="ex">مثل: <q>كَم مِّن فِئَةٍ</q></span></li>
+        <li><b>الإظهار الشفوي:</b> مع بقية الحروف<br><span class="ex">مثل: <q>لَهُمْ فِيهَا</q></span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>القلقلة</h2>
+      <p>حروفها خمسة يجمعها قولك:</p>
+      <div class="chips" style="margin:2mm 0 3mm"><span class="chip solid">قُطْبُ جَدٍّ</span><span class="chip">ق</span><span class="chip">ط</span><span class="chip">ب</span><span class="chip">ج</span><span class="chip">د</span></div>
+      <ul>
+        <li><b>صغرى:</b> الحرف ساكن في وسط الكلمة <span class="ex"><q>يَقْطَعُونَ</q></span></li>
+        <li><b>كبرى:</b> الحرف في آخر الكلمة عند الوقف <span class="ex"><q>الْفَلَقِ</q></span></li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٤</span>المدود</h2>
+      <table class="t">
+        <tr><th>نوع المد</th><th>متى يكون؟</th><th>مقداره</th><th>مثال</th></tr>
+        <tr><td>الطبيعي</td><td>حرف مد (ا و ي) لا يليه همز ولا سكون</td><td>حركتان</td><td class="ex"><q>قَالَ - يَقُولُ - قِيلَ</q></td></tr>
+        <tr><td>المتصل</td><td>حرف مد بعده همزة في الكلمة نفسها</td><td>٤ أو ٥ حركات</td><td class="ex"><q>السَّمَاءِ</q></td></tr>
+        <tr><td>المنفصل</td><td>حرف مد آخر كلمة والهمزة أول التي بعدها</td><td>٤ أو ٥ حركات</td><td class="ex"><q>بِمَا أُنزِلَ</q></td></tr>
+        <tr><td>اللازم</td><td>حرف مد بعده سكون أصلي</td><td>٦ حركات</td><td class="ex"><q>الضَّالِّينَ</q></td></tr>
+      </table>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٥</span>النون والميم المشددتان</h2>
+      <p>تجب فيهما <b>الغنّة</b> بمقدار <b>حركتين</b> دائماً، مثل: <span class="ex"><q>إِنَّ</q> - <q>ثُمَّ</q> - <q>مِنَ الْجِنَّةِ وَالنَّاسِ</q></span></p>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto">خيركم من تعلّم القرآن وعلّمه</span></footer>
+</section>
+
+<!-- ======================= ٢. الدراسات الإسلامية ======================= -->
+<section class="poster" style="--c:#92400e;--c2:#f59e0b;--t:#fffbeb;--ink:#78350f">
+  <header class="hero">
+    <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 52V34c0-10 8-16 18-20 10 4 18 10 18 20v18"/><path d="M32 14V6"/><path d="M29 8a4 4 0 1 0 6 0"/><path d="M8 52h48"/><path d="M26 52V42a6 6 0 0 1 12 0v10"/><path d="M6 52V26M58 52V26"/><path d="M4 26h4M56 26h4"/></svg></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>الدراسات الإسلامية</h1>
+      <div class="sub">التوحيد · الحديث · الفقه</div>
+    </div>
+  </header>
+  <main class="body">
+    <div class="card">
+      <h2><span class="n">١</span>أركان الإسلام</h2>
+      <div class="tiles" style="gap:2.5mm">
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>١.</b> شهادة أن لا إله إلا الله وأن محمداً رسول الله</p></div>
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>٢.</b> إقام الصلاة</p></div>
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>٣.</b> إيتاء الزكاة</p></div>
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>٤.</b> صوم رمضان</p></div>
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>٥.</b> حج البيت لمن استطاع إليه سبيلاً</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="n">٢</span>أركان الإيمان</h2>
+      <div class="tiles" style="gap:2.5mm">
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>١.</b> الإيمان بالله</p></div>
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>٢.</b> وملائكته</p></div>
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>٣.</b> وكتبه</p></div>
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>٤.</b> ورسله</p></div>
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>٥.</b> واليوم الآخر</p></div>
+        <div class="tile" style="padding:2.6mm 4mm"><p><b>٦.</b> والقدر خيره وشره</p></div>
+      </div>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٣</span>الإحسان</h2>
+      <div class="quote" style="font-size:22pt">«أن تعبدَ اللهَ كأنك تراه، فإن لم تكن تراه فإنه يراك»<small>من حديث جبريل عليه السلام - رواه مسلم</small></div>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٤</span>أنواع التوحيد</h2>
+      <div class="tiles t3">
+        <div class="tile"><h3>توحيد الربوبية</h3><p>إفراد الله تعالى بأفعاله: الخلق، والرزق، والملك، والتدبير.</p></div>
+        <div class="tile"><h3>توحيد الألوهية</h3><p>إفراد الله تعالى بالعبادة، فلا يُصرف شيء منها لغيره.</p></div>
+        <div class="tile"><h3>توحيد الأسماء والصفات</h3><p>إثبات ما أثبته الله لنفسه وأثبته له رسوله ﷺ، من غير تحريف ولا تعطيل ولا تكييف ولا تمثيل.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٥</span>شروط الصلاة</h2>
+      <div class="chips">
+        <span class="chip">الإسلام</span><span class="chip">العقل</span><span class="chip">التمييز</span>
+        <span class="chip">رفع الحدث</span><span class="chip">إزالة النجاسة</span><span class="chip">ستر العورة</span>
+        <span class="chip">دخول الوقت</span><span class="chip">استقبال القبلة</span><span class="chip">النية</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="n">٦</span>حديث شريف</h2>
+      <div class="quote" style="font-size:20pt">«إنما الأعمالُ بالنيات، وإنما لكل امرئٍ ما نوى»<small>متفق عليه</small></div>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto">من يُرِدِ اللهُ به خيراً يفقّهه في الدين</span></footer>
+</section>
+
+<!-- ======================= ٣. لغتي الخالدة ======================= -->
+<section class="poster" style="--c:#9f1239;--c2:#fb7185;--t:#fff1f2;--ink:#881337">
+  <header class="hero">
+    <div class="icon"><span class="glyph">ض</span></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>لغتي الخالدة</h1>
+      <div class="sub">قواعد النحو والإملاء الأساسية</div>
+    </div>
+  </header>
+  <main class="body">
+    <div class="card span2">
+      <h2><span class="n">١</span>أقسام الكلمة</h2>
+      <div class="tiles t3">
+        <div class="tile"><h3>الاسم</h3><p>يقبل «ال» والتنوين وحروف الجر</p><p class="ex">مثل: كتاب، مدرسة، محمد</p></div>
+        <div class="tile"><h3>الفعل</h3><p>يدل على حدث مرتبط بزمن: ماضٍ، مضارع، أمر</p><p class="ex">مثل: كتبَ، يكتبُ، اكتبْ</p></div>
+        <div class="tile"><h3>الحرف</h3><p>لا يظهر معناه إلا مع غيره</p><p class="ex">مثل: في، مِن، على، لم</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٢</span>علامات الإعراب الأصلية</h2>
+      <table class="t">
+        <tr><th>الحالة</th><th>العلامة</th><th>مثال</th></tr>
+        <tr><td>الرفع</td><td>الضمة ( ـُ )</td><td>جاءَ الطالبُ</td></tr>
+        <tr><td>النصب</td><td>الفتحة ( ـَ )</td><td>رأيتُ الطالبَ</td></tr>
+        <tr><td>الجر</td><td>الكسرة ( ـِ )</td><td>مررتُ بالطالبِ</td></tr>
+        <tr><td>الجزم</td><td>السكون ( ـْ )</td><td>لم يكتبْ</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>أنواع الجملة</h2>
+      <div class="tiles" style="gap:3.5mm">
+        <div class="tile"><h3>الجملة الاسمية</h3><p>مبتدأ + خبر <b>(مرفوعان)</b></p><p class="ex">العلمُ نورٌ</p></div>
+        <div class="tile"><h3>الجملة الفعلية</h3><p>فعل + فاعل <b>(مرفوع)</b> + مفعول به <b>(منصوب)</b></p><p class="ex">قرأَ الطالبُ الدرسَ</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>كان وأخواتها</h2>
+      <p><b>ترفع</b> المبتدأ ويسمى اسمها، و<b>تنصب</b> الخبر ويسمى خبرها.</p>
+      <div class="chips" style="margin:2mm 0">
+        <span class="chip">كان</span><span class="chip">أصبح</span><span class="chip">أضحى</span><span class="chip">أمسى</span><span class="chip">ظلّ</span><span class="chip">بات</span><span class="chip">صار</span><span class="chip">ليس</span><span class="chip">ما زال</span><span class="chip">ما برح</span><span class="chip">ما فتئ</span><span class="chip">ما انفكّ</span><span class="chip">ما دام</span>
+      </div>
+      <p class="ex">مثال: كانَ الجوُّ جميلاً</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٥</span>إنّ وأخواتها</h2>
+      <p><b>تنصب</b> المبتدأ ويسمى اسمها، و<b>ترفع</b> الخبر ويسمى خبرها.</p>
+      <div class="chips" style="margin:2mm 0">
+        <span class="chip">إنّ</span><span class="chip">أنّ</span><span class="chip">كأنّ</span><span class="chip">لكنّ</span><span class="chip">ليت</span><span class="chip">لعلّ</span>
+      </div>
+      <p class="ex">مثال: إنَّ الصدقَ منجاةٌ</p>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٦</span>الهمزة المتوسطة</h2>
+      <p>نقارن بين حركة الهمزة وحركة ما قبلها، ونكتبها على ما يناسب <b>الحركة الأقوى</b>:</p>
+      <div class="steps" style="margin-top:3mm">
+        <div class="step"><div class="k">١</div><p>الكسرة ← نبرة (ئ)<br><span class="ex">سُئِلَ</span></p></div>
+        <div class="step"><div class="k">٢</div><p>الضمة ← واو (ؤ)<br><span class="ex">مُؤْمِن</span></p></div>
+        <div class="step"><div class="k">٣</div><p>الفتحة ← ألف (أ)<br><span class="ex">سَأَلَ</span></p></div>
+        <div class="step"><div class="k">٤</div><p>السكون أضعف الحركات<br><span class="ex">بِئْر - رَأْس</span></p></div>
+      </div>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto">لغتي هويتي</span></footer>
+</section>
+
+<!-- ======================= ٤. الرياضيات ======================= -->
+<section class="poster" style="--c:#1d4ed8;--c2:#60a5fa;--t:#eff6ff;--ink:#1e3a8a">
+  <header class="hero">
+    <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M10 18h16M18 10v16"/><path d="M38 18h16"/><path d="M12 42l12 12M24 42L12 54"/><path d="M38 44h16M38 52h16"/></svg></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>الرياضيات</h1>
+      <div class="sub">أهم القوانين والقواعد</div>
+    </div>
+  </header>
+  <main class="body" style="gap:4mm;padding-top:5mm">
+    <div class="card">
+      <h2><span class="n">١</span>المساحات والمحيطات</h2>
+      <div class="formula"><span>مساحة المستطيل</span><span class="f">الطول × العرض</span></div>
+      <div class="formula"><span>مساحة المربع</span><span class="f">الضلع × الضلع</span></div>
+      <div class="formula"><span>مساحة المثلث</span><span class="f">½ × القاعدة × الارتفاع</span></div>
+      <div class="formula"><span>مساحة الدائرة <span class="ex">(π ≈ ٣٫١٤ ، نق: نصف القطر)</span></span><span class="f">π × نق²</span></div>
+      <div class="formula"><span>محيط الدائرة</span><span class="f">٢ × π × نق</span></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٢</span>نظرية فيثاغورس</h2>
+      <svg viewBox="0 0 220 150" style="width:100%;height:28mm" font-family="Tajawal" font-weight="800">
+        <polygon points="190,130 30,130 190,20" fill="#eff6ff" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M190 112 h-18 v18" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+        <text x="110" y="148" font-size="20" fill="#1e3a8a" text-anchor="middle">أ</text>
+        <text x="204" y="82" font-size="20" fill="#1e3a8a" text-anchor="middle">ب</text>
+        <text x="96" y="64" font-size="20" fill="#1d4ed8" text-anchor="middle">جـ</text>
+      </svg>
+      <p style="text-align:center;font-size:22pt;font-weight:900;color:var(--ink)">جـ² = أ² + ب²</p>
+      <p class="ex" style="text-align:center">في المثلث القائم: مربع الوتر = مجموع مربعي الضلعين</p>
+      <div class="formula" style="margin-top:2mm"><span>مجموع زوايا المثلث</span><span class="f">١٨٠°</span></div>
+      <div class="formula"><span>مجموع زوايا الشكل الرباعي</span><span class="f">٣٦٠°</span></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>الحجوم</h2>
+      <div class="formula"><span>حجم المكعب</span><span class="f">ل × ل × ل</span></div>
+      <div class="formula"><span>حجم المنشور</span><span class="f">مساحة القاعدة × الارتفاع</span></div>
+      <div class="formula"><span>حجم الأسطوانة</span><span class="f">π × نق² × ع</span></div>
+      <div class="formula"><span>حجم الهرم</span><span class="f">⅓ × مساحة القاعدة × ع</span></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>قوانين الأسس</h2>
+      <div class="formula"><span>عند الضرب نجمع الأسس</span><span class="f">٢<sup>٣</sup> × ٢<sup>٢</sup> = ٢<sup>٥</sup></span></div>
+      <div class="formula"><span>عند القسمة نطرح الأسس</span><span class="f">٥<sup>٦</sup> ÷ ٥<sup>٤</sup> = ٥<sup>٢</sup></span></div>
+      <div class="formula"><span>القوة للقوة نضرب الأسس</span><span class="f">(٣<sup>٢</sup>)<sup>٤</sup> = ٣<sup>٨</sup></span></div>
+      <div class="formula"><span>الأس الصفري</span><span class="f">٧<sup>٠</sup> = ١</span></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٥</span>ترتيب العمليات</h2>
+      <div class="formula"><span><b>١.</b> الأقواس</span><span class="f">( ) [ ]</span></div>
+      <div class="formula"><span><b>٢.</b> الأسس</span><span class="f">٢<sup>٣</sup></span></div>
+      <div class="formula"><span><b>٣.</b> الضرب والقسمة</span><span class="f">× ÷</span></div>
+      <div class="formula"><span><b>٤.</b> الجمع والطرح</span><span class="f">+ −</span></div>
+      <p class="ex" style="margin-top:1mm">المتساويتان في الأولوية: بحسب ترتيب ورودهما</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٦</span>الميل والمعادلة الخطية</h2>
+      <p style="text-align:center;font-size:18pt;font-weight:800;color:var(--ink);margin:1mm 0 2mm">الميل م = <span class="frac"><span>ص<sub>٢</sub> − ص<sub>١</sub></span><span>س<sub>٢</sub> − س<sub>١</sub></span></span></p>
+      <div class="formula"><span>صيغة الميل والمقطع</span><span class="f">ص = م س + ب</span></div>
+      <div class="formula"><span>الزاويتان المتكاملتان</span><span class="f">مجموعهما ١٨٠°</span></div>
+      <div class="formula"><span>الزاويتان المتتامتان</span><span class="f">مجموعهما ٩٠°</span></div>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٧</span>مجموعات الأعداد</h2>
+      <div class="chips" style="align-items:center">
+        <span class="chip">الطبيعية ١، ٢، ٣ …</span><span>⊂</span>
+        <span class="chip">الكلية ٠، ١، ٢ …</span><span>⊂</span>
+        <span class="chip">الصحيحة … −١، ٠، ١ …</span><span>⊂</span>
+        <span class="chip">النسبية ½ ، −٠٫٥</span><span>⊂</span>
+        <span class="chip solid">الحقيقية</span>
+      </div>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto">الرياضيات لغة العلم</span></footer>
+</section>
+
+<!-- ======================= ٥. العلوم ======================= -->
+<section class="poster" style="--c:#0e7490;--c2:#22d3ee;--t:#ecfeff;--ink:#164e63">
+  <header class="hero">
+    <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 6h16M27 6v18L12 50a5 5 0 0 0 4 8h32a5 5 0 0 0 4-8L37 24V6"/><path d="M18 40h28"/><circle cx="28" cy="48" r="2.5"/><circle cx="38" cy="45" r="1.8"/></svg></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>العلوم</h1>
+      <div class="sub">الأحياء · الكيمياء · الفيزياء · الفلك</div>
+    </div>
+  </header>
+  <main class="body" style="gap:4mm;padding-top:5mm">
+    <div class="card span2">
+      <h2><span class="n">١</span>خطوات الطريقة العلمية</h2>
+      <div class="steps">
+        <div class="step"><div class="k">١</div><p>تحديد المشكلة</p></div>
+        <div class="step"><div class="k">٢</div><p>جمع المعلومات</p></div>
+        <div class="step"><div class="k">٣</div><p>صياغة الفرضية</p></div>
+        <div class="step"><div class="k">٤</div><p>اختبار الفرضية بالتجربة</p></div>
+        <div class="step"><div class="k">٥</div><p>تحليل النتائج</p></div>
+        <div class="step"><div class="k">٦</div><p>الاستنتاج</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٢</span>الخلية الحيوانية والنباتية</h2>
+      <ul>
+        <li><b>مشتركة بينهما:</b> الغشاء البلازمي، السيتوبلازم، النواة، الميتوكندريا</li>
+        <li><b>في النباتية فقط:</b> الجدار الخلوي، البلاستيدات الخضراء، فجوة عصارية كبيرة</li>
+        <li><b>النواة:</b> مركز التحكم في الخلية، وتحتوي على المادة الوراثية (DNA)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>حالات المادة</h2>
+      <table class="t">
+        <tr><th>الحالة</th><th>الشكل</th><th>الحجم</th></tr>
+        <tr><td>الصلبة</td><td>ثابت</td><td>ثابت</td></tr>
+        <tr><td>السائلة</td><td>متغير</td><td>ثابت</td></tr>
+        <tr><td>الغازية</td><td>متغير</td><td>متغير</td></tr>
+      </table>
+      <div class="chips" style="margin-top:2.5mm;gap:2mm">
+        <span class="chip">انصهار: صلب ← سائل</span><span class="chip">تجمد: سائل ← صلب</span>
+        <span class="chip">تبخر: سائل ← غاز</span><span class="chip">تكاثف: غاز ← سائل</span>
+        <span class="chip">تسامٍ: صلب ← غاز</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>قوانين مهمة</h2>
+      <div class="formula"><span>السرعة</span><span class="f">المسافة ÷ الزمن</span></div>
+      <div class="formula"><span>التسارع</span><span class="f">التغير في السرعة ÷ الزمن</span></div>
+      <div class="formula"><span>القوة</span><span class="f">الكتلة × التسارع</span></div>
+      <div class="formula"><span>الكثافة</span><span class="f">الكتلة ÷ الحجم</span></div>
+      <div class="formula"><span>الشغل</span><span class="f">القوة × المسافة</span></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٥</span>قوانين نيوتن للحركة</h2>
+      <ul>
+        <li><b>الأول:</b> يبقى الجسم على حالته ما لم تؤثر فيه قوة محصلة.</li>
+        <li><b>الثاني:</b> تسارع الجسم = القوة المحصلة ÷ كتلته.</li>
+        <li><b>الثالث:</b> لكل فعل رد فعل مساوٍ له في المقدار ومعاكس له في الاتجاه.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٦</span>كواكب المجموعة الشمسية بالترتيب من الشمس</h2>
+      <svg viewBox="0 0 900 120" style="width:100%;height:27mm" font-family="Tajawal" font-weight="700" font-size="19" text-anchor="middle">
+        <circle cx="905" cy="55" r="62" fill="#fbbf24"/>
+        <text x="870" y="62" fill="#78350f" font-size="22" font-weight="900">الشمس</text>
+        <circle cx="780" cy="50" r="9" fill="#9ca3af"/><text x="780" y="105" fill="#164e63">عطارد</text>
+        <circle cx="700" cy="50" r="15" fill="#f59e0b"/><text x="700" y="105" fill="#164e63">الزهرة</text>
+        <circle cx="615" cy="50" r="16" fill="#3b82f6"/><text x="615" y="105" fill="#164e63">الأرض</text>
+        <circle cx="535" cy="50" r="12" fill="#dc2626"/><text x="535" y="105" fill="#164e63">المريخ</text>
+        <circle cx="430" cy="50" r="34" fill="#d97706"/><text x="430" y="105" fill="#164e63">المشتري</text>
+        <circle cx="300" cy="50" r="28" fill="#eab308"/><ellipse cx="300" cy="50" rx="46" ry="9" fill="none" stroke="#a16207" stroke-width="4"/><text x="300" y="105" fill="#164e63">زحل</text>
+        <circle cx="180" cy="50" r="21" fill="#67e8f9"/><text x="180" y="105" fill="#164e63">أورانوس</text>
+        <circle cx="75" cy="50" r="20" fill="#2563eb"/><text x="75" y="105" fill="#164e63">نبتون</text>
+      </svg>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto">﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</span></footer>
+</section>
+
+<!-- ======================= ٦. اللغة الإنجليزية ======================= -->
+<section class="poster" style="--c:#6d28d9;--c2:#a78bfa;--t:#f5f3ff;--ink:#4c1d95">
+  <header class="hero">
+    <div class="icon"><span class="glyph en" style="font-size:21mm;margin-top:0">Aa</span></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>اللغة الإنجليزية</h1>
+      <div class="sub en" style="font-weight:600">English Language · Key Grammar</div>
+    </div>
+  </header>
+  <main class="body">
+    <div class="card span2">
+      <h2><span class="n">١</span>الأزمنة <span class="en muted" style="font-size:15pt">Tenses</span></h2>
+      <table class="t en" dir="ltr" style="font-size:13.5pt">
+        <tr><th>Tense</th><th>Form</th><th>Example</th><th dir="rtl" style="font-family:Tajawal">الاستخدام</th></tr>
+        <tr><td>Present Simple</td><td>I play / He play<b>s</b></td><td>I go to school every day.</td><td dir="rtl" style="font-family:Tajawal">عادات وحقائق</td></tr>
+        <tr><td>Present Continuous</td><td>am / is / are + <b>-ing</b></td><td>I am reading now.</td><td dir="rtl" style="font-family:Tajawal">يحدث الآن</td></tr>
+        <tr><td>Past Simple</td><td>verb + <b>-ed</b> / irregular</td><td>We visited Makkah last year.</td><td dir="rtl" style="font-family:Tajawal">حدث وانتهى</td></tr>
+        <tr><td>Future</td><td><b>will</b> / <b>going to</b> + verb</td><td>I will study tomorrow.</td><td dir="rtl" style="font-family:Tajawal">المستقبل</td></tr>
+        <tr><td>Present Perfect</td><td>have / has + <b>V3</b></td><td>She has finished her homework.</td><td dir="rtl" style="font-family:Tajawal">ماضٍ له أثر الآن</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٢</span>أدوات الاستفهام</h2>
+      <div class="tiles t2" style="gap:2.5mm">
+        <div class="tile" style="padding:2.5mm 4mm"><p><b class="en">What</b> ماذا / ما</p></div>
+        <div class="tile" style="padding:2.5mm 4mm"><p><b class="en">Where</b> أين</p></div>
+        <div class="tile" style="padding:2.5mm 4mm"><p><b class="en">When</b> متى</p></div>
+        <div class="tile" style="padding:2.5mm 4mm"><p><b class="en">Who</b> مَن</p></div>
+        <div class="tile" style="padding:2.5mm 4mm"><p><b class="en">Why</b> لماذا</p></div>
+        <div class="tile" style="padding:2.5mm 4mm"><p><b class="en">How</b> كيف</p></div>
+        <div class="tile" style="padding:2.5mm 4mm"><p><b class="en">Which</b> أيّ</p></div>
+        <div class="tile" style="padding:2.5mm 4mm"><p><b class="en">How many</b> كم (عدد)</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>الضمائر <span class="en muted" style="font-size:15pt">Pronouns</span></h2>
+      <table class="t en" dir="ltr" style="font-size:13.5pt">
+        <tr><th>Subject</th><th>Object</th><th>Possessive</th></tr>
+        <tr><td>I</td><td>me</td><td>my</td></tr>
+        <tr><td>you</td><td>you</td><td>your</td></tr>
+        <tr><td>he</td><td>him</td><td>his</td></tr>
+        <tr><td>she</td><td>her</td><td>her</td></tr>
+        <tr><td>it</td><td>it</td><td>its</td></tr>
+        <tr><td>we</td><td>us</td><td>our</td></tr>
+        <tr><td>they</td><td>them</td><td>their</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>المقارنة والتفضيل</h2>
+      <table class="t en" dir="ltr" style="font-size:13.5pt">
+        <tr><th>Adjective</th><th>Comparative</th><th>Superlative</th></tr>
+        <tr><td>tall</td><td>taller</td><td>the tallest</td></tr>
+        <tr><td>big</td><td>bigger</td><td>the biggest</td></tr>
+        <tr><td>happy</td><td>happier</td><td>the happiest</td></tr>
+        <tr><td>beautiful</td><td>more beautiful</td><td>the most beautiful</td></tr>
+        <tr><td>good</td><td>better</td><td>the best</td></tr>
+        <tr><td>bad</td><td>worse</td><td>the worst</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٥</span>حروف الجر للزمن</h2>
+      <div class="formula"><span class="f en">at</span><span>للساعات <span class="en ex">at 7 o'clock</span></span></div>
+      <div class="formula"><span class="f en">on</span><span>للأيام والتواريخ <span class="en ex">on Sunday</span></span></div>
+      <div class="formula"><span class="f en">in</span><span>للشهور والسنوات والفصول <span class="en ex">in 2026</span></span></div>
+      <h2 style="margin-top:4mm"><span class="n">٦</span>أفعال شاذة شائعة</h2>
+      <div class="chips en" dir="ltr">
+        <span class="chip">go → went</span><span class="chip">eat → ate</span><span class="chip">see → saw</span>
+        <span class="chip">write → wrote</span><span class="chip">have → had</span><span class="chip">make → made</span>
+      </div>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto en" style="font-family:Inter;font-size:15pt">Practice makes perfect</span></footer>
+</section>
+
+<!-- ======================= ٧. الدراسات الاجتماعية ======================= -->
+<section class="poster" style="--c:#c2410c;--c2:#fb923c;--t:#fff7ed;--ink:#7c2d12">
+  <header class="hero">
+    <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/></svg></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>الدراسات الاجتماعية</h1>
+      <div class="sub">التاريخ الوطني · الجغرافيا · المواطنة</div>
+    </div>
+  </header>
+  <main class="body">
+    <div class="card span2">
+      <h2><span class="n">١</span>مراحل الدولة السعودية</h2>
+      <div class="tiles t3">
+        <div class="tile"><h3>الدولة السعودية الأولى</h3><p class="big">١١٣٩هـ / ١٧٢٧م</p><p>أسسها الإمام محمد بن سعود، وعاصمتها الدرعية</p><p class="ex">يوم التأسيس: ٢٢ فبراير</p></div>
+        <div class="tile"><h3>الدولة السعودية الثانية</h3><p class="big">١٢٤٠هـ / ١٨٢٤م</p><p>أسسها الإمام تركي بن عبدالله، وعاصمتها الرياض</p></div>
+        <div class="tile"><h3>الدولة السعودية الثالثة</h3><p class="big">١٣١٩هـ / ١٩٠٢م</p><p>استرداد الملك عبدالعزيز للرياض، ثم توحيد البلاد</p></div>
+      </div>
+      <p style="margin-top:3.5mm;text-align:center"><b>توحيد المملكة العربية السعودية:</b> ١٣٥١هـ / ٢٣ سبتمبر ١٩٣٢م <span class="ex">(اليوم الوطني)</span></p>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٢</span>ملوك المملكة العربية السعودية</h2>
+      <div class="chips" style="justify-content:space-between">
+        <span class="chip solid">١. عبدالعزيز</span><span class="chip">٢. سعود</span><span class="chip">٣. فيصل</span><span class="chip">٤. خالد</span><span class="chip">٥. فهد</span><span class="chip">٦. عبدالله</span><span class="chip solid">٧. سلمان</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>رؤية المملكة ٢٠٣٠</h2>
+      <div class="tiles" style="gap:3mm">
+        <div class="tile"><h3>مجتمع حيوي</h3><p>قيمه راسخة، وبيئته عامرة، وبنيانه متين</p></div>
+        <div class="tile"><h3>اقتصاد مزدهر</h3><p>فرصه مثمرة، واستثماره فاعل، وتنافسيته جاذبة</p></div>
+        <div class="tile"><h3>وطن طموح</h3><p>حكومته فاعلة، ومواطنه مسؤول</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>المناطق الإدارية (١٣ منطقة)</h2>
+      <div class="chips">
+        <span class="chip">الرياض</span><span class="chip">مكة المكرمة</span><span class="chip">المدينة المنورة</span><span class="chip">القصيم</span><span class="chip">الشرقية</span><span class="chip">عسير</span><span class="chip">تبوك</span><span class="chip">حائل</span><span class="chip">الحدود الشمالية</span><span class="chip">جازان</span><span class="chip">نجران</span><span class="chip">الباحة</span><span class="chip">الجوف</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٥</span>القارات السبع</h2>
+      <div class="chips"><span class="chip">آسيا</span><span class="chip">إفريقيا</span><span class="chip">أمريكا الشمالية</span><span class="chip">أمريكا الجنوبية</span><span class="chip">أنتاركتيكا</span><span class="chip">أوروبا</span><span class="chip">أستراليا</span></div>
+      <p class="ex" style="margin-top:2.5mm">مرتبة من الأكبر مساحة إلى الأصغر</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٦</span>المحيطات الخمسة</h2>
+      <div class="chips"><span class="chip">الهادئ</span><span class="chip">الأطلسي</span><span class="chip">الهندي</span><span class="chip">المتجمد الجنوبي</span><span class="chip">المتجمد الشمالي</span></div>
+      <p class="ex" style="margin-top:2.5mm">خط الاستواء: دائرة عرض ٠° · خط جرينتش: خط طول ٠°</p>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto">وطنٌ لا نحميه لا نستحق العيش فيه</span></footer>
+</section>
+
+<!-- ======================= ٨. المهارات الرقمية ======================= -->
+<section class="poster" style="--c:#1e293b;--c2:#06b6d4;--t:#f1f5f9;--ink:#0f172a">
+  <header class="hero">
+    <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="10" width="52" height="34" rx="4"/><path d="M24 54h16M32 44v10"/><path d="M24 22l-6 5 6 5M40 22l6 5-6 5M35 20l-6 14"/></svg></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>المهارات الرقمية</h1>
+      <div class="sub">الحاسب · البرمجة · الأمان الرقمي</div>
+    </div>
+  </header>
+  <main class="body">
+    <div class="card span2">
+      <h2><span class="n">١</span>مكونات الحاسب</h2>
+      <div class="tiles t4">
+        <div class="tile"><h3>الإدخال</h3><p>لوحة المفاتيح، الفأرة، الماسح الضوئي، الميكروفون</p></div>
+        <div class="tile"><h3>المعالجة</h3><p>وحدة المعالجة المركزية (CPU) عقل الحاسب</p></div>
+        <div class="tile"><h3>الإخراج</h3><p>الشاشة، الطابعة، السماعات</p></div>
+        <div class="tile"><h3>التخزين</h3><p>القرص الصلب، الذاكرة الوميضية، التخزين السحابي</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٢</span>رموز المخطط الانسيابي</h2>
+      <svg viewBox="0 0 300 250" style="width:100%;height:56mm" font-family="Tajawal" font-weight="700" font-size="17">
+        <rect x="170" y="10" width="120" height="44" rx="22" fill="#ecfeff" stroke="#0e7490" stroke-width="3"/>
+        <text x="230" y="38" text-anchor="middle" fill="#0f172a">بداية / نهاية</text>
+        <polygon points="190,70 290,70 270,114 170,114" fill="#ecfeff" stroke="#0e7490" stroke-width="3"/>
+        <text x="230" y="98" text-anchor="middle" fill="#0f172a">إدخال / إخراج</text>
+        <rect x="170" y="130" width="120" height="44" fill="#ecfeff" stroke="#0e7490" stroke-width="3"/>
+        <text x="230" y="158" text-anchor="middle" fill="#0f172a">معالجة</text>
+        <polygon points="230,188 290,218 230,248 170,218" fill="#ecfeff" stroke="#0e7490" stroke-width="3"/>
+        <text x="230" y="224" text-anchor="middle" fill="#0f172a">قرار</text>
+        <text x="80" y="38" text-anchor="middle" fill="#475569" font-size="15">شكل بيضاوي</text>
+        <text x="80" y="98" text-anchor="middle" fill="#475569" font-size="15">متوازي أضلاع</text>
+        <text x="80" y="158" text-anchor="middle" fill="#475569" font-size="15">مستطيل</text>
+        <text x="80" y="224" text-anchor="middle" fill="#475569" font-size="15">معيّن (نعم / لا)</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>أساسيات البرمجة</h2>
+      <div class="tiles" style="gap:3mm">
+        <div class="tile"><h3>التسلسل</h3><p>تنفيذ الأوامر خطوة بعد خطوة بالترتيب</p></div>
+        <div class="tile"><h3>الاختيار (الشرط)</h3><p><b>إذا</b> تحقق الشرط نفّذ كذا، <b>وإلا</b> نفّذ كذا</p></div>
+        <div class="tile"><h3>التكرار</h3><p>إعادة تنفيذ مجموعة أوامر عدداً من المرات</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>وحدات التخزين</h2>
+      <div class="formula"><span>بايت (Byte)</span><span class="f">٨ بت</span></div>
+      <div class="formula"><span>كيلوبايت (KB)</span><span class="f">١٠٢٤ بايت</span></div>
+      <div class="formula"><span>ميجابايت (MB)</span><span class="f">١٠٢٤ كيلوبايت</span></div>
+      <div class="formula"><span>جيجابايت (GB)</span><span class="f">١٠٢٤ ميجابايت</span></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٥</span>اختصارات لوحة المفاتيح</h2>
+      <div class="formula"><span>نسخ</span><span class="f en ltr">Ctrl + C</span></div>
+      <div class="formula"><span>لصق</span><span class="f en ltr">Ctrl + V</span></div>
+      <div class="formula"><span>تراجع</span><span class="f en ltr">Ctrl + Z</span></div>
+      <div class="formula"><span>حفظ</span><span class="f en ltr">Ctrl + S</span></div>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٦</span>المواطنة والأمان الرقمي</h2>
+      <div class="tiles t3">
+        <div class="tile"><h3>كلمة مرور قوية</h3><p>٨ خانات فأكثر، تجمع حروفاً كبيرة وصغيرة وأرقاماً ورموزاً</p></div>
+        <div class="tile"><h3>احمِ بياناتك</h3><p>لا تشارك معلوماتك الشخصية، واحذر الروابط والرسائل المجهولة</p></div>
+        <div class="tile"><h3>كن محترماً</h3><p>تعامل باحترام، ولا تنشر إلا ما تتأكد من صحته</p></div>
+      </div>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto">فكّر قبل أن تنقر</span></footer>
+</section>
+
+<!-- ======================= ٩. التربية الفنية ======================= -->
+<section class="poster" style="--c:#be185d;--c2:#f472b6;--t:#fdf2f8;--ink:#831843">
+  <header class="hero">
+    <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M32 6C17 6 6 17 6 31c0 13 10 24 22 24 4 0 5-3 4-6-1-4 1-7 5-7h7c8 0 14-5 14-13C58 16 46 6 32 6z"/><circle cx="20" cy="26" r="4" fill="#fff"/><circle cx="31" cy="17" r="4" fill="#fff"/><circle cx="43" cy="21" r="4" fill="#fff"/><circle cx="18" cy="39" r="4" fill="#fff"/></svg></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>التربية الفنية</h1>
+      <div class="sub">عناصر الفن وأسس التصميم والألوان</div>
+    </div>
+  </header>
+  <main class="body">
+    <div class="card">
+      <h2><span class="n">١</span>دائرة الألوان</h2>
+      <svg viewBox="-110 -110 220 220" style="width:100%;height:64mm" font-family="Tajawal" font-weight="800" font-size="13" text-anchor="middle">
+        <g stroke="#fff" stroke-width="3">
+          <path d="M0 0 L0 -100 A100 100 0 0 1 86.6 -50 Z" fill="#ef4444"/>
+          <path d="M0 0 L86.6 -50 A100 100 0 0 1 86.6 50 Z" fill="#f97316"/>
+          <path d="M0 0 L86.6 50 A100 100 0 0 1 0 100 Z" fill="#facc15"/>
+          <path d="M0 0 L0 100 A100 100 0 0 1 -86.6 50 Z" fill="#22c55e"/>
+          <path d="M0 0 L-86.6 50 A100 100 0 0 1 -86.6 -50 Z" fill="#3b82f6"/>
+          <path d="M0 0 L-86.6 -50 A100 100 0 0 1 0 -100 Z" fill="#8b5cf6"/>
+        </g>
+        <circle r="30" fill="#fff"/>
+        <text x="38" y="-55" fill="#fff">أحمر</text>
+        <text x="66" y="5" fill="#fff">برتقالي</text>
+        <text x="32" y="65" fill="#713f12">أصفر</text>
+        <text x="-36" y="65" fill="#fff">أخضر</text>
+        <text x="-66" y="5" fill="#fff">أزرق</text>
+        <text x="-36" y="-55" fill="#fff">بنفسجي</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h2><span class="n">٢</span>أنواع الألوان</h2>
+      <ul>
+        <li><b>الأساسية:</b> أحمر، أصفر، أزرق</li>
+        <li><b>الثانوية:</b><br>أحمر + أصفر = برتقالي<br>أصفر + أزرق = أخضر<br>أحمر + أزرق = بنفسجي</li>
+        <li><b>الحارة:</b> الأحمر والبرتقالي والأصفر</li>
+        <li><b>الباردة:</b> الأزرق والأخضر والبنفسجي</li>
+        <li><b>المتكاملة:</b> المتقابلة في الدائرة، مثل الأحمر والأخضر</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٣</span>عناصر العمل الفني</h2>
+      <div class="chips"><span class="chip solid">النقطة</span><span class="chip solid">الخط</span><span class="chip solid">الشكل</span><span class="chip solid">المساحة</span><span class="chip solid">اللون</span><span class="chip solid">الملمس</span><span class="chip solid">القيمة الضوئية (الظل والنور)</span></div>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٤</span>الخطوط ودلالاتها</h2>
+      <svg viewBox="0 0 900 110" style="width:100%;height:29mm" font-family="Tajawal" font-weight="700" font-size="20" text-anchor="middle" fill="none" stroke="#be185d" stroke-width="6" stroke-linecap="round">
+        <path d="M790 45 H880"/><text x="835" y="100" fill="#831843" stroke="none">أفقي: هدوء</text>
+        <path d="M680 10 V75"/><text x="680" y="100" fill="#831843" stroke="none">رأسي: شموخ</text>
+        <path d="M520 75 L580 10"/><text x="550" y="100" fill="#831843" stroke="none">مائل: حركة</text>
+        <path d="M360 45 C380 5 400 5 420 45 S460 85 480 45"/><text x="420" y="100" fill="#831843" stroke="none">منحنٍ: انسيابية</text>
+        <path d="M200 65 L220 25 L240 65 L260 25 L280 65 L300 25"/><text x="250" y="100" fill="#831843" stroke="none">متعرج: قلق وحيوية</text>
+        <path d="M81.2 42.0 L81.4 42.1 L81.6 42.3 L81.7 42.5 L81.9 42.7 L82.0 42.9 L82.1 43.2 L82.1 43.5 L82.1 43.8 L82.1 44.1 L82.1 44.5 L82.0 44.8 L81.8 45.1 L81.6 45.5 L81.4 45.8 L81.1 46.1 L80.8 46.3 L80.4 46.6 L80.0 46.8 L79.6 47.0 L79.1 47.1 L78.6 47.2 L78.1 47.3 L77.5 47.3 L77.0 47.2 L76.4 47.1 L75.9 46.9 L75.3 46.7 L74.8 46.4 L74.2 46.0 L73.7 45.6 L73.3 45.1 L72.8 44.6 L72.4 44.0 L72.1 43.4 L71.8 42.7 L71.6 42.0 L71.4 41.2 L71.3 40.5 L71.3 39.7 L71.3 38.8 L71.5 38.0 L71.7 37.2 L71.9 36.4 L72.3 35.6 L72.8 34.8 L73.3 34.0 L73.9 33.3 L74.6 32.6 L75.3 32.0 L76.2 31.4 L77.0 31.0 L78.0 30.5 L79.0 30.2 L80.0 30.0 L81.1 29.8 L82.2 29.7 L83.3 29.8 L84.4 29.9 L85.5 30.2 L86.6 30.5 L87.7 31.0 L88.8 31.5 L89.8 32.2 L90.8 33.0 L91.7 33.8 L92.5 34.8 L93.3 35.8 L94.0 36.9 L94.5 38.1 L95.0 39.4 L95.4 40.7 L95.7 42.0 L95.8 43.4 L95.8 44.8 L95.7 46.2 L95.5 47.6 L95.1 49.0 L94.6 50.4 L94.0 51.8 L93.2 53.1 L92.3 54.3 L91.4 55.5 L90.2 56.6 L89.0 57.6 L87.7 58.5 L86.3 59.3 L84.8 60.0 L83.3 60.6 L81.7 61.0 L80.0 61.3 L78.3 61.4 L76.6 61.4 L74.9 61.2 L73.1 60.9 L71.4 60.4 L69.8 59.7 L68.1 58.9 L66.6 58.0 L65.1 56.9 L63.7 55.7 L62.4 54.3 L61.2 52.8 L60.2 51.2 L59.3 49.5 L58.5 47.8 L57.9 45.9 L57.4 44.0 L57.1 42.0 L57.0 40.0 L57.1 38.0 L57.3 35.9 L57.7 33.9 L58.4 31.9 L59.1 30.0 L60.1 28.1 L61.2 26.3 L62.5 24.5 L64.0 22.9 L65.6 21.5 L67.4 20.1 L69.2 18.9 L71.2 17.9 L73.3 17.0 L75.5 16.3 L77.7 15.8 L80.0 15.5 L82.3 15.4 L84.7 15.5 L87.0 15.8 L89.3 16.4 L91.6 17.1 L93.8 18.0 L96.0 19.1 L98.1 20.5 L100.0 22.0 L101.8 23.7 L103.5 25.5 L105.0 27.6 L106.4 29.7 L107.5 32.0 L108.5 34.4 L109.2 36.8 L109.8 39.4 L110.1 42.0 L110.2 44.6 L110.0 47.3 L109.7 49.9 L109.0 52.6 L108.2 55.1 L107.1 57.7 L105.8 60.1 L104.3 62.4 L102.6 64.6 L100.6 66.6 L98.5 68.5 L96.3 70.2 L93.8 71.6 L91.3 72.9 L88.6 74.0 L85.8 74.8 L82.9 75.4 L80.0 75.7 L77.0 75.8 L74.1 75.6 L71.1 75.1 L68.2 74.4 L65.3 73.5 L62.5 72.2 L59.9 70.8 L57.3 69.1 L54.9 67.1 L52.6 65.0 L50.6 62.6 L48.7 60.1 L47.1 57.4 L45.7 54.5 L44.5 51.5 L43.6 48.4 L43.0 45.2 L42.7 42.0" stroke-width="5" stroke-linejoin="round"/><text x="80" y="100" fill="#831843" stroke="none">حلزوني</text>
+      </svg>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٥</span>مراحل إنتاج العمل الفني</h2>
+      <div class="steps">
+        <div class="step"><div class="k">١</div><p>الفكرة<br><span class="ex">الموضوع والإلهام</span></p></div>
+        <div class="step"><div class="k">٢</div><p>الرسم التخطيطي<br><span class="ex">اسكتش أولي</span></p></div>
+        <div class="step"><div class="k">٣</div><p>اختيار الخامات<br><span class="ex">ألوان، ورق، طين…</span></p></div>
+        <div class="step"><div class="k">٤</div><p>التنفيذ<br><span class="ex">بإتقان ونظافة</span></p></div>
+        <div class="step"><div class="k">٥</div><p>العرض والتقييم<br><span class="ex">نقد بنّاء</span></p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٦</span>أسس التصميم</h2>
+      <div class="chips"><span class="chip">الاتزان</span><span class="chip">الإيقاع</span><span class="chip">الوحدة</span><span class="chip">التنوع</span><span class="chip">التباين</span><span class="chip">السيادة</span><span class="chip">النسبة والتناسب</span></div>
+    </div>
+    <div class="card">
+      <h2><span class="n">٧</span>الفن الإسلامي</h2>
+      <ul>
+        <li><b>الزخرفة النباتية</b> (الأرابيسك) و<b>الزخرفة الهندسية</b></li>
+        <li><b>أنواع الخط العربي:</b> النسخ، الرقعة، الثلث، الديواني، الكوفي، الفارسي</li>
+      </ul>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto">الفنّ لغةٌ يفهمها الجميع</span></footer>
+</section>
+
+<!-- ======================= ١٠. التربية البدنية ======================= -->
+<section class="poster" style="--c:#15803d;--c2:#a3e635;--t:#f0fdf4;--ink:#14532d">
+  <header class="hero">
+    <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="38" cy="10" r="5"/><path d="M22 24l10-6 8 6 6 8 8 2"/><path d="M32 18l-4 16 10 8v14"/><path d="M28 34l-8 10-10 2"/></svg></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>التربية البدنية</h1>
+      <div class="sub">والدفاع عن النفس · لياقة وصحة</div>
+    </div>
+  </header>
+  <main class="body">
+    <div class="card span2">
+      <h2><span class="n">١</span>عناصر اللياقة البدنية</h2>
+      <div class="tiles t4">
+        <div class="tile"><h3>التحمل الدوري التنفسي</h3><p>كفاءة القلب والرئتين لمدة طويلة</p></div>
+        <div class="tile"><h3>القوة العضلية</h3><p>أقصى قوة تبذلها العضلة</p></div>
+        <div class="tile"><h3>التحمل العضلي</h3><p>تكرار الأداء دون تعب سريع</p></div>
+        <div class="tile"><h3>المرونة</h3><p>مدى حركة المفاصل</p></div>
+        <div class="tile"><h3>السرعة</h3><p>أداء الحركة في أقل زمن</p></div>
+        <div class="tile"><h3>الرشاقة</h3><p>تغيير الاتجاه بسرعة ودقة</p></div>
+        <div class="tile"><h3>التوازن</h3><p>الثبات أثناء السكون والحركة</p></div>
+        <div class="tile"><h3>التوافق</h3><p>انسجام حركة أجزاء الجسم</p></div>
+      </div>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٢</span>أجزاء النشاط البدني</h2>
+      <div class="steps">
+        <div class="step"><div class="k">١</div><p>الإحماء<br><span class="ex">٥ - ١٠ دقائق لتهيئة العضلات والقلب</span></p></div>
+        <div class="step"><div class="k">٢</div><p>الجزء الرئيس<br><span class="ex">تعلّم المهارة والتدريب عليها</span></p></div>
+        <div class="step"><div class="k">٣</div><p>التهدئة<br><span class="ex">مشي خفيف وإطالات</span></p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>عادات صحية</h2>
+      <ul>
+        <li>نشاط بدني <b>٦٠ دقيقة</b> يومياً</li>
+        <li>نوم <b>٨ - ١٠ ساعات</b> ليلاً</li>
+        <li>اشرب الماء قبل التمرين وأثناءه وبعده</li>
+        <li>غذاء متوازن وتقليل السكريات والوجبات السريعة</li>
+        <li>البس الزي الرياضي والحذاء المناسب</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>نبض القلب</h2>
+      <p style="text-align:center;font-size:19pt;font-weight:900;color:var(--ink);margin:2mm 0">أقصى نبض تقريبي = ٢٢٠ − العمر</p>
+      <p class="ex" style="text-align:center">مثال: عمرك ١٤ سنة ← ٢٢٠ − ١٤ = ٢٠٦ نبضة/دقيقة</p>
+      <p style="margin-top:3mm">قِس نبضك من <b>الرسغ</b> أو <b>الرقبة</b> لمدة ١٥ ثانية، ثم اضرب العدد في ٤.</p>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٥</span>مبادئ الدفاع عن النفس</h2>
+      <div class="tiles t4">
+        <div class="tile"><h3>الوعي</h3><p>انتبه لما حولك</p></div>
+        <div class="tile"><h3>التجنب</h3><p>ابتعد عن مواطن الخطر والمشاجرات</p></div>
+        <div class="tile"><h3>الثبات</h3><p>وقفة متوازنة وهدوء أعصاب</p></div>
+        <div class="tile"><h3>طلب المساعدة</h3><p>بلّغ معلمك أو وكيل المدرسة</p></div>
+      </div>
+      <p class="ex" style="margin-top:3mm;text-align:center">الدفاع عن النفس لحماية النفس فقط، لا للاعتداء على الآخرين</p>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto">«المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف»</span></footer>
+</section>
+
+<!-- ======================= ١١. التفكير الناقد ======================= -->
+<section class="poster" style="--c:#4338ca;--c2:#818cf8;--t:#eef2ff;--ink:#312e81">
+  <header class="hero">
+    <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 6a18 18 0 0 0-10 33c2 2 3 4 3 7v2h14v-2c0-3 1-5 3-7A18 18 0 0 0 32 6z"/><path d="M25 54h14M27 60h10"/><path d="M32 48V32l-5-5M32 32l5-5"/></svg></div>
+    <div class="txt">
+      <span class="kicker">المرحلة المتوسطة</span>
+      <h1>التفكير الناقد</h1>
+      <div class="sub">فكّر · حلّل · قيّم · قرّر</div>
+    </div>
+  </header>
+  <main class="body">
+    <div class="card span2">
+      <h2><span class="n">١</span>مهارات التفكير الناقد</h2>
+      <div class="tiles t3">
+        <div class="tile"><h3>التحليل</h3><p>تجزئة الفكرة إلى عناصرها وفهم العلاقات بينها</p></div>
+        <div class="tile"><h3>التفسير</h3><p>فهم المعنى والتعبير عنه بوضوح</p></div>
+        <div class="tile"><h3>الاستنتاج</h3><p>الوصول إلى نتيجة منطقية من الأدلة</p></div>
+        <div class="tile"><h3>التقويم</h3><p>الحكم على قوة الحجة ومصداقية المصدر</p></div>
+        <div class="tile"><h3>الشرح</h3><p>عرض الأسباب التي بُني عليها الرأي</p></div>
+        <div class="tile"><h3>التنظيم الذاتي</h3><p>مراجعة تفكيرك وتصحيح أخطائك</p></div>
+      </div>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٢</span>خطوات حل المشكلة</h2>
+      <div class="steps">
+        <div class="step"><div class="k">١</div><p>تحديد المشكلة</p></div>
+        <div class="step"><div class="k">٢</div><p>جمع المعلومات</p></div>
+        <div class="step"><div class="k">٣</div><p>اقتراح الحلول</p></div>
+        <div class="step"><div class="k">٤</div><p>الموازنة بين الحلول</p></div>
+        <div class="step"><div class="k">٥</div><p>التنفيذ</p></div>
+        <div class="step"><div class="k">٦</div><p>التقييم</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>الحقيقة والرأي</h2>
+      <div class="tiles" style="gap:3mm">
+        <div class="tile"><h3>الحقيقة</h3><p>يمكن إثباتها بالدليل</p><p class="ex">الرياض عاصمة المملكة العربية السعودية.</p></div>
+        <div class="tile"><h3>الرأي</h3><p>يعبّر عن وجهة نظر أو شعور</p><p class="ex">الرياضيات أمتع مادة.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>أسئلة المفكر الناقد</h2>
+      <ul>
+        <li>ما الدليل على ذلك؟</li>
+        <li>ما مصدر هذه المعلومة؟ وهل هو موثوق؟</li>
+        <li>هل هذه حقيقة أم رأي؟</li>
+        <li>هل توجد وجهة نظر أخرى؟</li>
+        <li>ما النتائج المترتبة على هذا القرار؟</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h2><span class="n">٥</span>مغالطات احذر منها</h2>
+      <div class="tiles t4">
+        <div class="tile"><h3>الشخصنة</h3><p>مهاجمة الشخص بدل مناقشة فكرته</p></div>
+        <div class="tile"><h3>التعميم المتسرّع</h3><p>حكم عام من مثال أو مثالين</p></div>
+        <div class="tile"><h3>الاحتكام للأكثرية</h3><p>«الكل يفعل ذلك» إذن هو صحيح</p></div>
+        <div class="tile"><h3>الثنائية الزائفة</h3><p>حصر الأمر في خيارين فقط</p></div>
+      </div>
+    </div>
+  </main>
+  <footer class="foot"><span>متوسطة الثغر النموذجية الأهلية</span><span class="motto">لا تصدّق كل ما تسمع</span></footer>
+</section>
+
+</body>
+</html>
